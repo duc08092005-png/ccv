@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -261,6 +261,130 @@ footer {
     padding: 12px;
   }
 }
+
+/* Brunch drink customisation */
+.item-sub {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #806747;
+  margin: -2px 0 12px;
+}
+
+.cart-detail {
+  white-space: pre-line;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #806747;
+  margin-top: 6px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(27,20,12,.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 14px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal {
+  width: min(100%, 500px);
+  max-height: min(90vh, 820px);
+  overflow-y: auto;
+  background: #fffdf8;
+  border-radius: 18px;
+  padding: 23px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.22);
+}
+
+.modal-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.modal-heading h2 {
+  border: none;
+  padding: 0;
+  margin: 0 0 6px;
+  font-size: 21px;
+}
+
+.close-modal {
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: #493821;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.modal-intro {
+  margin: 5px 0 18px;
+  color: #806747;
+  font-size: 13px;
+}
+
+.modal .field {
+  margin: 14px 0;
+}
+
+.modal .field textarea {
+  min-height: 65px;
+  resize: vertical;
+}
+
+.modal .field select {
+  height: 44px;
+}
+
+.addon-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #eadfc9;
+  border-radius: 10px;
+  background: #fff9ed;
+  cursor: pointer;
+}
+
+.addon-option input {
+  width: 18px;
+  height: 18px;
+  accent-color: #a76a19;
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.modal-actions .checkout {
+  width: auto;
+  flex: 1;
+}
+
+.modal-error {
+  color: #b52121;
+  font-size: 13px;
+  min-height: 18px;
+  margin: 8px 0 0;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
 </style>
 </head>
 
@@ -336,7 +460,10 @@ footer {
 
       <div class="field">
         <label for="orderNote">訂單備註</label>
-        <textarea id="orderNote" placeholder="例如：少冰、少糖、不要餐具..."></textarea>
+        <textarea
+          id="orderNote"
+          placeholder="例如：少冰、少糖、不要餐具..."
+        ></textarea>
       </div>
 
       <button class="checkout" onclick="checkout()">
@@ -352,101 +479,228 @@ footer {
   </div>
 </div>
 
+<!-- Brunch drink selection -->
+<div
+  class="modal-backdrop"
+  id="drinkModal"
+  role="presentation"
+  onclick="if(event.target === this) closeDrinkModal()"
+>
+  <section
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-heading">
+      <h2 id="modalTitle">選擇套餐飲品</h2>
+      <button
+        type="button"
+        class="close-modal"
+        onclick="closeDrinkModal()"
+        aria-label="關閉"
+      >×</button>
+    </div>
+
+    <p class="modal-intro">
+      每份早午餐包含兩杯飲品：第一杯茶或咖啡，
+      第二杯果汁。可各別填寫備註。
+    </p>
+
+    <div class="field">
+      <label for="drink1">
+        第一杯｜茶或咖啡（必選）
+      </label>
+      <select id="drink1">
+        <option value="">請選擇茶或咖啡</option>
+        <option value="美式咖啡">
+          美式咖啡｜Americano
+        </option>
+        <option value="紅茶">
+          紅茶｜Black Tea
+        </option>
+        <option value="綠茶">
+          綠茶｜Green Tea
+        </option>
+        <option value="伯爵紅茶">
+          伯爵紅茶｜Earl Grey Tea
+        </option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="drink1Note">
+        第一杯備註（選填）
+      </label>
+      <textarea
+        id="drink1Note"
+        placeholder="例如：少冰、無糖、熱飲…"
+      ></textarea>
+    </div>
+
+    <div class="field">
+      <label for="drink2">
+        第二杯｜果汁（必選）
+      </label>
+      <select id="drink2">
+        <option value="">請選擇果汁</option>
+        <option value="柳橙汁">
+          柳橙汁｜Orange Juice
+        </option>
+        <option value="蘋果汁">
+          蘋果汁｜Apple Juice
+        </option>
+        <option value="葡萄汁">
+          葡萄汁｜Grape Juice
+        </option>
+        <option value="鳳梨汁">
+          鳳梨汁｜Pineapple Juice
+        </option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="drink2Note">
+        第二杯備註（選填）
+      </label>
+      <textarea
+        id="drink2Note"
+        placeholder="例如：去冰、少冰、不要加糖…"
+      ></textarea>
+    </div>
+
+    <label class="addon-option" for="extraLatte">
+      <input
+        id="extraLatte"
+        type="checkbox"
+        onchange="updateModalPrice()"
+      >
+      <span>
+        加購拿鐵咖啡｜Café Latte
+        <strong>＋NT$70</strong>
+      </span>
+    </label>
+
+    <div
+      class="field"
+      id="latteNoteField"
+      style="display:none"
+    >
+      <label for="latteNote">
+        加購拿鐵備註（選填）
+      </label>
+      <textarea
+        id="latteNote"
+        placeholder="例如：熱拿鐵、少冰…"
+      ></textarea>
+    </div>
+
+    <p
+      class="modal-error"
+      id="modalError"
+      role="alert"
+    ></p>
+
+    <div class="modal-actions">
+      <strong id="modalTotal">NT$0</strong>
+      <button
+        type="button"
+        class="checkout"
+        onclick="confirmBrunch()"
+      >
+        確認加入購物車
+      </button>
+    </div>
+  </section>
+</div>
+
 <footer>
   CACCONVO 早午餐 ♡ 感謝您的光臨
 </footer>
 
 <script>
-const groups = [
-{
-  title: "早午餐套餐｜Brunch",
-  items: [
-    ["⭐ CACCONVO 招牌早午餐",259],
-    ["經典美式早午餐",199],
-    ["德式香腸早午餐",219],
-    ["香煎雞腿早午餐",249],
-    ["煙燻鮭魚早午餐",289],
-    ["酪梨水波蛋早午餐",239],
-    ["嫩煎牛排早午餐",329],
-    ["起司培根早午餐",269],
-    ["香煎豬排早午餐",259],
-    ["雙層起司牛肉早午餐",299]
-  ]
-},
-{
-  title: "義大利麵｜Pasta",
-  items: [
-    ["奶油培根義大利麵",189],
-    ["青醬雞肉義大利麵",219],
-    ["番茄肉醬義大利麵",199],
-    ["蒜香白酒蛤蜊義大利麵",239],
-    ["奶油鮮蝦義大利麵",249],
-    ["⭐ 松露野菇奶油義大利麵",229],
-    ["明太子奶油義大利麵",239],
-    ["蒜香辣味雞肉義大利麵",229]
-  ]
-},
-{
-  title: "義式燉飯｜Risotto",
-  items: [
-    ["奶油野菇燉飯",199],
-    ["青醬雞肉燉飯",229],
-    ["南瓜起司燉飯",209],
-    ["⭐ 奶油海鮮燉飯",269],
-    ["松露起司燉飯",239]
-  ]
-},
-{
-  title: "輕食／三明治｜Light Meals",
-  items: [
-    ["酪梨雞肉三明治",169],
-    ["煙燻鮭魚可頌",189],
-    ["經典總匯三明治",159],
-    ["香煎雞肉凱薩沙拉",179],
-    ["鮮蝦酪梨沙拉",199],
-    ["火腿起司可頌",169]
-  
-  ]
-},
-{
 
-  
-  title: "個人優惠套餐｜Set Meals",
-  items: [
-    [
-      "A｜經典悠閒套餐",
-      469,
-      "經典美式早午餐＋巴斯克乳酪蛋糕＋美式咖啡；原價548元，省79元"
-    ],
-    [
-      "B｜義式午餐套餐",
-      499,
-      "青醬雞肉義大利麵＋松露帕瑪森薯條＋經典拿鐵；原價568元，省69元"
-    ],
-    [
-      "C｜精緻牛排套餐",
-      729,
-      "沙朗牛排＋松露帕瑪森薯條＋伯爵紅茶；原價828元，省99元"
+// MENU
+const groups = [
+  {
+    title: "早午餐套餐｜Brunch",
+    brunch: true,
+    items: [
+      ["⭐ CACCONVO 招牌早午餐", 259],
+      ["經典美式早午餐", 199],
+      ["德式香腸早午餐", 219],
+      ["香煎雞腿早午餐", 249],
+      ["煙燻鮭魚早午餐", 289],
+      ["酪梨水波蛋早午餐", 239],
+      ["嫩煎牛排早午餐", 329],
+      ["起司培根早午餐", 269],
+      ["香煎豬排早午餐", 259],
+      ["雙層起司牛肉早午餐", 299]
     ]
-  ]
-}
+  },
+  {
+    title: "義大利麵｜Pasta",
+    items: [
+      ["奶油培根義大利麵", 189],
+      ["青醬雞肉義大利麵", 219],
+      ["番茄肉醬義大利麵", 199]
+    ]
+  },
+  {
+    title: "義式燉飯｜Risotto",
+    items: [
+      ["奶油野菇燉飯", 199],
+      ["青醬雞肉燉飯", 229],
+      ["南瓜起司燉飯", 209]
+    ]
+  },
+  {
+    title: "輕食／三明治｜Light Meals",
+    items: [
+      ["酪梨雞肉三明治", 169],
+      ["煙燻鮭魚可頌", 189],
+      ["經典總匯三明治", 159]
+    ]
+  },
+  {
+    title: "個人優惠套餐｜Set Meals",
+    items: [
+      [
+        "A｜經典悠閒套餐",
+        469,
+        "經典美式早午餐＋巴斯克乳酪蛋糕＋美式咖啡；原價548元，省79元"
+      ],
+      [
+        "B｜義式午餐套餐",
+        499,
+        "青醬雞肉義大利麵＋松露帕瑪森薯條＋經典拿鐵；原價568元，省69元"
+      ],
+      [
+        "C｜精緻牛排套餐",
+        729,
+        "沙朗牛排＋松露帕瑪森薯條＋伯爵紅茶；原價828元，省99元"
+      ]
+    ]
+  }
 ];
 
-let cart = {};
+// CART
+const cart = {};
+let activeBrunch = null;
 
-function money(value) {
-  return "NT$" + value.toLocaleString("en-US");
-}
+const el = id => document.getElementById(id);
 
+const money = value =>
+  "NT$" + value.toLocaleString("en-US");
+
+// RENDER MENU
 function renderMenu() {
-  const keyword = document.getElementById("search").value
-    .trim().toLowerCase();
+  const keyword = el("search").value.trim().toLowerCase();
+  const menu = el("menu");
+  const tabs = el("tabs");
 
-  const menu = document.getElementById("menu");
-  const tabs = document.getElementById("tabs");
-
-  menu.innerHTML = "";
-  tabs.innerHTML = "";
+  menu.replaceChildren();
+  tabs.replaceChildren();
 
   groups.forEach((group, index) => {
     const matched = group.items.filter(item =>
@@ -459,10 +713,10 @@ function renderMenu() {
     const tab = document.createElement("button");
     tab.textContent = group.title.split("｜")[0];
 
-    tab.onclick = () => {
-      document.getElementById("section-" + index)
-        ?.scrollIntoView({ behavior: "smooth" });
-    };
+    tab.onclick = () =>
+      el("section-" + index)?.scrollIntoView({
+        behavior: "smooth"
+      });
 
     tabs.appendChild(tab);
 
@@ -476,11 +730,7 @@ function renderMenu() {
     const grid = document.createElement("div");
     grid.className = "menu-grid";
 
-    matched.forEach(item => {
-      const name = item[0];
-      const price = item[1];
-      const description = item[2] || "";
-
+    matched.forEach(([name, price, description]) => {
       const card = document.createElement("article");
       card.className = "item";
 
@@ -495,6 +745,14 @@ function renderMenu() {
         card.appendChild(desc);
       }
 
+      if (group.brunch) {
+        const hint = document.createElement("p");
+        hint.className = "item-sub";
+        hint.textContent =
+          "含兩杯飲品（茶／咖啡＋果汁）｜可加購拿鐵 +NT$70";
+        card.appendChild(hint);
+      }
+
       const bottom = document.createElement("div");
       bottom.className = "item-bottom";
 
@@ -504,8 +762,14 @@ function renderMenu() {
 
       const add = document.createElement("button");
       add.className = "add";
-      add.textContent = "＋ 加入";
-      add.onclick = () => addToCart(name, price);
+      add.textContent = group.brunch
+        ? "＋ 選擇飲品"
+        : "＋ 加入";
+
+      add.onclick = () =>
+        group.brunch
+          ? openDrinkModal(name, price)
+          : addToCart(name, price);
 
       bottom.append(priceEl, add);
       card.appendChild(bottom);
@@ -517,48 +781,188 @@ function renderMenu() {
   });
 }
 
-function addToCart(name, price) {
-  if (cart[name]) {
-    cart[name].qty++;
+// OPEN DRINK SELECTION
+function openDrinkModal(name, price) {
+  activeBrunch = { name, price };
+
+  el("modalTitle").textContent = name;
+
+  for (const id of [
+    "drink1",
+    "drink2",
+    "drink1Note",
+    "drink2Note",
+    "latteNote"
+  ]) {
+    el(id).value = "";
+  }
+
+  el("extraLatte").checked = false;
+  el("modalError").textContent = "";
+
+  updateModalPrice();
+
+  el("drinkModal").classList.add("open");
+  document.body.classList.add("modal-open");
+
+  el("drink1").focus();
+}
+
+// CLOSE MODAL
+function closeDrinkModal() {
+  el("drinkModal").classList.remove("open");
+  document.body.classList.remove("modal-open");
+  activeBrunch = null;
+}
+
+// UPDATE PRICE
+function updateModalPrice() {
+  const hasLatte = el("extraLatte").checked;
+
+  el("latteNoteField").style.display =
+    hasLatte ? "block" : "none";
+
+  const total =
+    (activeBrunch?.price || 0) +
+    (hasLatte ? 70 : 0);
+
+  el("modalTotal").textContent = money(total);
+}
+
+// CONFIRM BRUNCH
+function confirmBrunch() {
+  if (!activeBrunch) return;
+
+  const drink1 = el("drink1").value;
+  const drink2 = el("drink2").value;
+
+  if (!drink1 || !drink2) {
+    el("modalError").textContent =
+      "請先選擇兩杯飲品。";
+    return;
+  }
+
+  const option = {
+    drink1,
+    drink1Note: el("drink1Note").value.trim(),
+    drink2,
+    drink2Note: el("drink2Note").value.trim(),
+    latte: el("extraLatte").checked,
+    latteNote: el("extraLatte").checked
+      ? el("latteNote").value.trim()
+      : ""
+  };
+
+  const finalPrice =
+    activeBrunch.price +
+    (option.latte ? 70 : 0);
+
+  addToCart(
+    activeBrunch.name,
+    finalPrice,
+    option
+  );
+
+  closeDrinkModal();
+}
+
+document.addEventListener("keydown", event => {
+  if (
+    event.key === "Escape" &&
+    el("drinkModal").classList.contains("open")
+  ) {
+    closeDrinkModal();
+  }
+});
+
+// CART OPTIONS
+function cartKey(name, option) {
+  return JSON.stringify([name, option || null]);
+}
+
+function optionDescription(option) {
+  if (!option) return "";
+
+  const lines = [
+    `第一杯：${option.drink1}${
+      option.drink1Note
+        ? "（備註：" + option.drink1Note + "）"
+        : ""
+    }`,
+    `第二杯：${option.drink2}${
+      option.drink2Note
+        ? "（備註：" + option.drink2Note + "）"
+        : ""
+    }`
+  ];
+
+  if (option.latte) {
+    lines.push(
+      `加購拿鐵 +NT$70${
+        option.latteNote
+          ? "（備註：" + option.latteNote + "）"
+          : ""
+      }`
+    );
+  }
+
+  return lines.join("\n");
+}
+
+// ADD TO CART
+function addToCart(name, price, option = null) {
+  const key = cartKey(name, option);
+
+  if (cart[key]) {
+    cart[key].qty++;
   } else {
-    cart[name] = { price: price, qty: 1 };
+    cart[key] = {
+      name,
+      price,
+      option,
+      qty: 1
+    };
   }
 
   renderCart();
 }
 
-function changeQty(name, amount) {
-  if (!cart[name]) return;
+// CHANGE QUANTITY
+function changeQty(key, amount) {
+  if (!cart[key]) return;
 
-  cart[name].qty += amount;
+  cart[key].qty += amount;
 
-  if (cart[name].qty <= 0) {
-    delete cart[name];
+  if (cart[key].qty <= 0) {
+    delete cart[key];
   }
 
   renderCart();
 }
 
-function removeItem(name) {
-  delete cart[name];
+// REMOVE ITEM
+function removeItem(key) {
+  delete cart[key];
   renderCart();
 }
 
+// RENDER CART
 function renderCart() {
-  const box = document.getElementById("cartItems");
-  box.innerHTML = "";
+  const box = el("cartItems");
+  box.replaceChildren();
 
-  let total = 0;
   const entries = Object.entries(cart);
 
-  if (entries.length === 0) {
+  if (!entries.length) {
     const empty = document.createElement("p");
     empty.className = "empty";
     empty.textContent = "尚未選擇餐點";
     box.appendChild(empty);
   }
 
-  entries.forEach(([name, item]) => {
+  let total = 0;
+
+  entries.forEach(([key, item]) => {
     total += item.price * item.qty;
 
     const row = document.createElement("div");
@@ -566,51 +970,66 @@ function renderCart() {
 
     const title = document.createElement("div");
     title.className = "cart-name";
-    title.textContent = name + " — " + money(item.price * item.qty);
+    title.textContent =
+      `${item.name} — ${money(item.price * item.qty)}`;
+
+    row.appendChild(title);
+
+    if (item.option) {
+      const detail = document.createElement("div");
+      detail.className = "cart-detail";
+      detail.textContent =
+        optionDescription(item.option);
+
+      row.appendChild(detail);
+    }
 
     const controls = document.createElement("div");
     controls.className = "cart-controls";
 
     const minus = document.createElement("button");
     minus.textContent = "−";
-    minus.onclick = () => changeQty(name, -1);
+    minus.onclick = () => changeQty(key, -1);
 
     const qty = document.createElement("span");
     qty.textContent = item.qty;
 
     const plus = document.createElement("button");
     plus.textContent = "＋";
-    plus.onclick = () => changeQty(name, 1);
+    plus.onclick = () => changeQty(key, 1);
 
     const remove = document.createElement("button");
     remove.textContent = "移除";
     remove.className = "remove";
-    remove.onclick = () => removeItem(name);
+    remove.onclick = () => removeItem(key);
 
     controls.append(minus, qty, plus, remove);
-    row.append(title, controls);
+    row.appendChild(controls);
     box.appendChild(row);
   });
 
-  document.getElementById("total").textContent = money(total);
+  el("total").textContent = money(total);
 }
 
+// DINE-IN / TAKEAWAY
 function toggleTable() {
-  const takeaway = document.getElementById("orderType").value === "外帶";
-  document.getElementById("tableField").style.display =
-    takeaway ? "none" : "block";
+  el("tableField").style.display =
+    el("orderType").value === "外帶"
+      ? "none"
+      : "block";
 }
 
+// CHECKOUT
 function checkout() {
-  const entries = Object.entries(cart);
+  const entries = Object.values(cart);
 
   if (!entries.length) {
     alert("請先選擇餐點！");
     return;
   }
 
-  const type = document.getElementById("orderType").value;
-  const table = document.getElementById("table").value;
+  const type = el("orderType").value;
+  const table = el("table").value;
 
   if (type === "內用" && !table) {
     alert("請選擇內用桌號！");
@@ -619,25 +1038,36 @@ function checkout() {
 
   let total = 0;
 
-  const lines = entries.map(([name, item]) => {
+  const lines = entries.map(item => {
     const subtotal = item.price * item.qty;
     total += subtotal;
-    return `${name} × ${item.qty} = ${money(subtotal)}`;
+
+    const detail =
+      optionDescription(item.option);
+
+    return `${item.name} × ${item.qty} = ${money(subtotal)}${
+      detail ? "\n" + detail : ""
+    }`;
   });
 
-  const name = document.getElementById("customerName").value || "未填寫";
-  const phone = document.getElementById("phone").value || "未填寫";
-  const note = document.getElementById("orderNote").value || "無";
+  const name =
+    el("customerName").value || "未填寫";
 
-  const summary =
-`CACCONVO 早午餐｜訂單摘要
+  const phone =
+    el("phone").value || "未填寫";
+
+  const note =
+    el("orderNote").value || "無";
+
+  const summary = `CACCONVO 早午餐｜訂單摘要
 
 用餐方式：${type}
 ${type === "內用" ? "桌號：" + table : ""}
+
 稱呼：${name}
 電話：${phone}
 
-${lines.join("\n")}
+${lines.join("\n\n")}
 
 總金額：${money(total)}
 
@@ -648,10 +1078,11 @@ ${lines.join("\n")}
   alert(summary);
 }
 
+// INITIALIZE
 renderMenu();
 renderCart();
+
 </script>
 
 </body>
 </html>
-```
